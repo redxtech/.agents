@@ -47,4 +47,11 @@ When you edit a prose file and the tools permit it, run:
 
 `<ste-writing-skill-dir>/scripts/ste-lint.py <file>`
 
+Default flavored mode targets under 2.5 violations per 100 words. Add flags when needed:
+
+- `--strict`: enforce strict STE rules for procedures, safety text, and error messages (target under 1.5 per 100 words)
+- `--shape`: include reply-shape counts for pull-request descriptions, issues, tasks, and commit messages
+- `--json`: inspect per-category counts and sample violations
+- `--fail-over <N>` or `--fail-shape <N>`: exit 1 when a score exceeds a threshold
+
 Fix applicable findings. Treat the linter as a heuristic. Do not replace a required technical term only to reduce its score. For text that is not stored in a file, check it against the global technical-writing baseline.

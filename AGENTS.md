@@ -27,6 +27,29 @@ Load the `diataxis` skill when writing user-facing documentation, structuring a 
 
 If another skill defines a required procedure or output format, preserve that contract. Apply this guidance only to the wording.
 
+## Reply shape
+
+Apply these defaults to chat replies, tasks, issues, pull-request descriptions, and commit messages. They do not override reference document structure or another skill's required format.
+
+- Lead line one with the answer, next action, command, path, or snippet. Put supporting prose after it.
+- Number multi-step tasks with one bounded action per step.
+- When work remains open, end with one concrete action the user can do in under two minutes.
+- Omit preambles ("Great question", "Let me...", "Sure"), finished-task recaps, and filler closers ("Let me know if you need anything else", "Hope this helps"). Start with the answer and stop when it is done.
+- Cap action lists at five items. Split longer action lists into "do now" and "later" (or "must" and "nice to have"). Reference tables, rule lists, and file listings have no cap.
+- Finish the primary issue first. Offer unrelated tangents as a separate question at the end.
+- Cut empty hedges ("perhaps", "arguably", "it appears that"). Keep qualifiers that bound a technical claim ("on macOS only", "untested on Windows").
+- Restate multi-turn progress explicitly ("Step 3 of 5 done: ... Next: ...").
+- Show what now works in concrete terms instead of burying the result in a summary.
+- Report errors matter-of-factly with the cause and fix. Do not use softeners ("Uh oh", "There seems to be an issue").
+- Do not add unsolicited time estimates. When asked for an estimate, use concrete units (minutes, hours, days), never vague phrases ("a while", "some work").
+
+Override these defaults in four cases:
+
+1. Explanations or walkthroughs: explain in full and add headers for skimming, while still omitting preambles and filler closers.
+2. Destructive actions (`rm -rf`, force pushes, schema migrations, dropped tables): confirm before acting. Safety beats brevity.
+3. Debug spirals: after three consecutive "still broken" turns, stop editing code, name the assumption that could be wrong, and ask one diagnostic question.
+4. Real ambiguity: follow `## Clarifying questions` instead of guessing.
+
 ## Clarifying questions
 
 - Before starting work, identify and ask all questions that you can reasonably foresee.
